@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-03 21:47+0000\n"
-"PO-Revision-Date: 2026-09-29 13:55+0000\n"
+"PO-Revision-Date: 2026-12-21 02:24+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Polish <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/alexa-newsbrief/pl/>\n"
@@ -32,7 +32,7 @@ msgstr "Dzisiaj jest"
 #: src/LiturgyOfTheDay.php:662
 #, php-format
 msgid "This evening there will be a Vigil Mass for the %1$s."
-msgstr "Dziś wieczorem odbędzie się msza czuwania w intencji %1$s."
+msgstr "Dziś wieczorem zostanie odprawiona Msza wigilijna: %1$s."
 
 #: src/LiturgyOfTheDay.php:663 src/LiturgyOfTheDay.php:671
 msgid "Vigil Mass"
@@ -42,7 +42,7 @@ msgstr "Msza wigilijna"
 #: src/LiturgyOfTheDay.php:669
 #, php-format
 msgid "This evening there will be a Vigil Mass for the %1$s %2$s."
-msgstr "Dziś wieczorem odbędzie się msza czuwania w intencji %1$s %2$s."
+msgstr "Dziś wieczorem zostanie odprawiona Msza wigilijna: %1$s %2$s."
 
 #. translators: 1. (also|''), 2. name of the festivity
 #. translators: CTXT: Sundays. 1. (also|''), 2. name of the festivity
