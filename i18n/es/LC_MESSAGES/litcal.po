@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-03 21:47+0000\n"
+"POT-Creation-Date: 2026-12-21 02:25+0000\n"
 "PO-Revision-Date: 2025-12-07 05:22+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Spanish <https://translate.johnromanodorazio.com/projects/"
@@ -23,64 +23,61 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.13.3\n"
 
-#: src/LiturgyOfTheDay.php:597
+#: src/LiturgyOfTheDay.php:609
 msgid "Liturgy of the Day"
 msgstr "Liturgia del día"
 
-#: src/LiturgyOfTheDay.php:656
+#: src/LiturgyOfTheDay.php:693
 msgid "Today is"
 msgstr "Hoy es"
 
+#. translators: CTXT: higher grade solemnity with precedence over other solemnities. 1. (also|''), 2. name of the festivity
+#: src/LiturgyOfTheDay.php:739
+#, php-format
+msgid "Today is %1$s the day of %2$s."
+msgstr "Hoy es %1$s el día de %2$s."
+
+#: src/LiturgyOfTheDay.php:747
+msgid "Vigil Mass"
+msgstr "Misa de la Víspera"
+
 #. translators: 1. name of the festivity
-#: src/LiturgyOfTheDay.php:662
+#: src/LiturgyOfTheDay.php:751
 #, php-format
 msgid "This evening there will be a Vigil Mass for the %1$s."
 msgstr "Esta noche habrá una Misa de Vigilia para el %1$s."
 
-#: src/LiturgyOfTheDay.php:663 src/LiturgyOfTheDay.php:671
-msgid "Vigil Mass"
-msgstr "Misa de la Víspera"
-
 #. translators: 1. grade of the festivity, 2. name of the festivity
-#: src/LiturgyOfTheDay.php:669
+#: src/LiturgyOfTheDay.php:757
 #, php-format
 msgid "This evening there will be a Vigil Mass for the %1$s %2$s."
 msgstr "Esta noche habrá una Misa de Vigilia para el %1$s %2$s."
 
-#. translators: 1. (also|''), 2. name of the festivity
 #. translators: CTXT: Sundays. 1. (also|''), 2. name of the festivity
 #. translators: CTXT: Saturday memorial BVM. 1. (also|''), 2. name of the festivity
-#: src/LiturgyOfTheDay.php:679 src/LiturgyOfTheDay.php:697
-#: src/LiturgyOfTheDay.php:713
+#. translators: 1. (also|''), 2. name of the festivity
+#: src/LiturgyOfTheDay.php:775 src/LiturgyOfTheDay.php:790
+#: src/LiturgyOfTheDay.php:812
 #, php-format
 msgid "Today is %1$s the %2$s."
 msgstr "Hoy es %1$s el %2$s."
 
-#: src/LiturgyOfTheDay.php:680 src/LiturgyOfTheDay.php:687
-#: src/LiturgyOfTheDay.php:698 src/LiturgyOfTheDay.php:705
-#: src/LiturgyOfTheDay.php:714 src/LiturgyOfTheDay.php:722
-#: src/LiturgyOfTheDay.php:736
-msgid "also"
-msgstr "también"
-
-#. translators: 1. (also|''), 2. grade of the festivity, 3. name of the festivity
-#. translators: CTXT: (optional) memorial or feast. 1. (also|''), 2. grade of the festivity, 3. name of the festivity
-#: src/LiturgyOfTheDay.php:686 src/LiturgyOfTheDay.php:721
-#, php-format
-msgid "Today is %1$s the %2$s of %3$s."
-msgstr "Hoy es %1$s el %2$s de %3$s."
-
 #. translators: CTXT: Feast of the Lord. 1. (also|''), 2. grade of the festivity, 3. name of the festivity
-#: src/LiturgyOfTheDay.php:704
+#: src/LiturgyOfTheDay.php:781
 #, php-format
 msgid "Today is %1$s the %2$s, %3$s."
 msgstr "Hoy es %1$s el %2$s, %3$s."
 
-#. translators: CTXT: higher grade solemnity with precedence over other solemnities. 1. (also|''), 2. name of the festivity
-#: src/LiturgyOfTheDay.php:735
+#. translators: CTXT: (optional) memorial or feast. 1. (also|''), 2. grade of the festivity, 3. name of the festivity
+#. translators: 1. (also|''), 2. grade of the festivity, 3. name of the festivity
+#: src/LiturgyOfTheDay.php:797 src/LiturgyOfTheDay.php:819
 #, php-format
-msgid "Today is %1$s the day of %2$s."
-msgstr "Hoy es %1$s el día de %2$s."
+msgid "Today is %1$s the %2$s of %3$s."
+msgstr "Hoy es %1$s el %2$s de %3$s."
+
+#: src/LiturgyOfTheDay.php:831
+msgid "also"
+msgstr "también"
 
 #. translators: context = liturgical color
 #: src/Enum/LitColor.php:40
@@ -106,213 +103,6 @@ msgstr "rojo"
 #: src/Enum/LitColor.php:48
 msgid "rose"
 msgstr "rosa"
-
-#: src/Enum/LitCommon.php:196
-msgid "Proper"
-msgstr "Propio"
-
-#. translators: context = from the Common of nn
-#: src/Enum/LitCommon.php:198
-msgid "Dedication of a Church"
-msgstr "Dedicación de una Iglesia"
-
-#. translators: context = from the Common of nn
-#: src/Enum/LitCommon.php:200
-msgid "Blessed Virgin Mary"
-msgstr "Santísima Virgen María"
-
-#. translators: context = from the Common of nn
-#: src/Enum/LitCommon.php:202
-msgid "Martyrs"
-msgstr "Mártires"
-
-#. translators: context = from the Common of nn
-#: src/Enum/LitCommon.php:204
-msgid "Pastors"
-msgstr "Pastores"
-
-#. translators: context = from the Common of nn
-#: src/Enum/LitCommon.php:206
-msgid "Doctors"
-msgstr "Doctores"
-
-#. translators: context = from the Common of nn
-#: src/Enum/LitCommon.php:208
-msgid "Virgins"
-msgstr "Vírgenes"
-
-#. translators: context = from the Common of nn
-#: src/Enum/LitCommon.php:210
-msgid "Holy Men and Women"
-msgstr "Santos y Santas"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:212
-msgid "For One Martyr"
-msgstr "Por un mártir"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:214
-msgid "For Several Martyrs"
-msgstr "Para Varios Mártires"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:216
-msgid "For Missionary Martyrs"
-msgstr "Por Misioneros Mártires"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:218
-msgid "For One Missionary Martyr"
-msgstr "Por un Misionero Mártir"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:220
-msgid "For Several Missionary Martyrs"
-msgstr "Por Varios Misioneros Mártires"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:222
-msgid "For a Virgin Martyr"
-msgstr "Por una Virgen Mártir"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:224
-msgid "For a Holy Woman Martyr"
-msgstr "Por una Santa Mártir"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:226
-msgid "For a Pope"
-msgstr "Para un Papa"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:228
-msgid "For a Bishop"
-msgstr "Por un Obispo"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:230
-msgid "For One Pastor"
-msgstr "Para un Pastor"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:232
-msgid "For Several Pastors"
-msgstr "Para Varios Pastores"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:234
-msgid "For Founders of a Church"
-msgstr "Para Fundadores de una Iglesia"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:236
-msgid "For One Founder"
-msgstr "Por un Fundador"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:238
-msgid "For Several Founders"
-msgstr "Por Varios Fundadores"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:240
-msgid "For Missionaries"
-msgstr "Para Misioneros"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:242
-msgid "For One Virgin"
-msgstr "Por una Virgen"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:244
-msgid "For Several Virgins"
-msgstr "Por Varias Vírgenes"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:246
-msgid "For Several Saints"
-msgstr "Por Varios Santos"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:248
-msgid "For One Saint"
-msgstr "Por un Santo"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:250
-msgid "For an Abbot"
-msgstr "Por un Abad"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:252
-msgid "For a Monk"
-msgstr "Para un Monje"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:254
-msgid "For a Nun"
-msgstr "Por una monja"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:256
-msgid "For Religious"
-msgstr "Para religiosos"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:258
-msgid "For Those Who Practiced Works of Mercy"
-msgstr "Para los que Practicaron Obras de Misericordia"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:260
-msgid "For Educators"
-msgstr "Por Educadores"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:262
-msgid "For Holy Women"
-msgstr "Por Mujeres Santas"
-
-#. translators: (singular feminine) glue between "From the Common" and the actual common. Latin: leave empty!
-#: src/Enum/LitCommon.php:281
-msgctxt "(SING_FEMM)"
-msgid "of the"
-msgstr "de la"
-
-#. translators: (plural feminine) glue between "From the Common" and the actual common. Latin: leave empty!
-#: src/Enum/LitCommon.php:283
-msgctxt "(PLUR_FEMM)"
-msgid "of"
-msgstr "de"
-
-#. translators: (plural masculine) glue between "From the Common" and the actual common. Latin: leave empty!
-#: src/Enum/LitCommon.php:285
-msgctxt "(PLUR_MASC)"
-msgid "of"
-msgstr "de"
-
-#. translators: (singular masculine) glue between "From the Common" and the actual common. Latin: leave empty!
-#: src/Enum/LitCommon.php:287
-msgctxt "(SING_MASC)"
-msgid "of the"
-msgstr "del"
-
-#: src/Enum/LitCommon.php:362
-msgid "From the Proper of the festivity"
-msgstr "Del Propio de la festividad"
-
-#: src/Enum/LitCommon.php:375
-msgid "From the Common"
-msgstr "Del Común"
-
-#. translators: when there are multiple possible commons, this will be the glue "or from the common of..."
-#. translators: when there are multiple possible masses, this will be the glue "or Mass for..."
-#: src/Enum/LitCommon.php:391 src/Enum/LitCommon.php:412
-msgid "or"
-msgstr "o"
 
 #: src/Enum/LitGrade.php:97
 msgid "weekday"
@@ -345,6 +135,133 @@ msgstr "SOLEMNIDAD"
 #: src/Enum/LitGrade.php:132
 msgid "celebration with precedence over solemnities"
 msgstr "celebración con precedencia sobre solemnidades"
+
+#~ msgid "Proper"
+#~ msgstr "Propio"
+
+#~ msgid "Dedication of a Church"
+#~ msgstr "Dedicación de una Iglesia"
+
+#~ msgid "Blessed Virgin Mary"
+#~ msgstr "Santísima Virgen María"
+
+#~ msgid "Martyrs"
+#~ msgstr "Mártires"
+
+#~ msgid "Pastors"
+#~ msgstr "Pastores"
+
+#~ msgid "Doctors"
+#~ msgstr "Doctores"
+
+#~ msgid "Virgins"
+#~ msgstr "Vírgenes"
+
+#~ msgid "Holy Men and Women"
+#~ msgstr "Santos y Santas"
+
+#~ msgid "For One Martyr"
+#~ msgstr "Por un mártir"
+
+#~ msgid "For Several Martyrs"
+#~ msgstr "Para Varios Mártires"
+
+#~ msgid "For Missionary Martyrs"
+#~ msgstr "Por Misioneros Mártires"
+
+#~ msgid "For One Missionary Martyr"
+#~ msgstr "Por un Misionero Mártir"
+
+#~ msgid "For Several Missionary Martyrs"
+#~ msgstr "Por Varios Misioneros Mártires"
+
+#~ msgid "For a Virgin Martyr"
+#~ msgstr "Por una Virgen Mártir"
+
+#~ msgid "For a Holy Woman Martyr"
+#~ msgstr "Por una Santa Mártir"
+
+#~ msgid "For a Pope"
+#~ msgstr "Para un Papa"
+
+#~ msgid "For a Bishop"
+#~ msgstr "Por un Obispo"
+
+#~ msgid "For One Pastor"
+#~ msgstr "Para un Pastor"
+
+#~ msgid "For Several Pastors"
+#~ msgstr "Para Varios Pastores"
+
+#~ msgid "For Founders of a Church"
+#~ msgstr "Para Fundadores de una Iglesia"
+
+#~ msgid "For One Founder"
+#~ msgstr "Por un Fundador"
+
+#~ msgid "For Several Founders"
+#~ msgstr "Por Varios Fundadores"
+
+#~ msgid "For Missionaries"
+#~ msgstr "Para Misioneros"
+
+#~ msgid "For One Virgin"
+#~ msgstr "Por una Virgen"
+
+#~ msgid "For Several Virgins"
+#~ msgstr "Por Varias Vírgenes"
+
+#~ msgid "For Several Saints"
+#~ msgstr "Por Varios Santos"
+
+#~ msgid "For One Saint"
+#~ msgstr "Por un Santo"
+
+#~ msgid "For an Abbot"
+#~ msgstr "Por un Abad"
+
+#~ msgid "For a Monk"
+#~ msgstr "Para un Monje"
+
+#~ msgid "For a Nun"
+#~ msgstr "Por una monja"
+
+#~ msgid "For Religious"
+#~ msgstr "Para religiosos"
+
+#~ msgid "For Those Who Practiced Works of Mercy"
+#~ msgstr "Para los que Practicaron Obras de Misericordia"
+
+#~ msgid "For Educators"
+#~ msgstr "Por Educadores"
+
+#~ msgid "For Holy Women"
+#~ msgstr "Por Mujeres Santas"
+
+#~ msgctxt "(SING_FEMM)"
+#~ msgid "of the"
+#~ msgstr "de la"
+
+#~ msgctxt "(PLUR_FEMM)"
+#~ msgid "of"
+#~ msgstr "de"
+
+#~ msgctxt "(PLUR_MASC)"
+#~ msgid "of"
+#~ msgstr "de"
+
+#~ msgctxt "(SING_MASC)"
+#~ msgid "of the"
+#~ msgstr "del"
+
+#~ msgid "From the Proper of the festivity"
+#~ msgstr "Del Propio de la festividad"
+
+#~ msgid "From the Common"
+#~ msgstr "Del Común"
+
+#~ msgid "or"
+#~ msgstr "o"
 
 #~ msgid "pink"
 #~ msgstr "rosa"
