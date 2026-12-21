@@ -273,86 +273,111 @@ class LiturgyOfTheDay
         $this->CalendarURL  = $apiURL . '/calendar';
         $this->sendMetadataReq();
 
-        $localeParam  = isset($_GET['locale']) && is_string($_GET['locale']) ? $_GET['locale'] : null;
-        $this->Locale = $localeParam !== null && LitLocale::isValid($localeParam)
+        $this->Locale = self::requestedLocale();
+        $this->applyNationalCalendar(self::queryParam('nationalcalendar') ?? '');
+        $this->applyDiocesanCalendar(self::queryParam('diocesancalendar') ?? '');
+
+        $timezone = self::queryParam('timezone');
+        ini_set('date.timezone', $timezone !== null && self::isValidTimezone($timezone) ? $timezone : 'Europe/Vatican');
+    }
+
+    /**
+     * A query parameter, when it was sent as a single string.
+     */
+    private static function queryParam(string $name): ?string
+    {
+        return isset($_GET[$name]) && is_string($_GET[$name]) ? $_GET[$name] : null;
+    }
+
+    /**
+     * The locale the request asked for, canonicalized; Latin when it asked for none or for one that is not supported.
+     */
+    private static function requestedLocale(): string
+    {
+        $localeParam = self::queryParam('locale');
+        return $localeParam !== null && LitLocale::isValid($localeParam)
             ? ( \Locale::canonicalize($localeParam) ?? LitLocale::LATIN )
             : LitLocale::LATIN;
+    }
 
-        $nationalCalendarKeys = array_values(array_filter($this->metadataList('national_calendars_keys'), 'is_string'));
-        $nationalCalendars    = $this->metadataList('national_calendars');
-        $diocesanCalendarKeys = array_values(array_filter($this->metadataList('diocesan_calendars_keys'), 'is_string'));
-        $diocesanCalendars    = $this->metadataList('diocesan_calendars');
-
-        $nationalCalendarParam = isset($_GET['nationalcalendar']) && is_string($_GET['nationalcalendar'])
-            ? $_GET['nationalcalendar']
-            : '';
-        if ($nationalCalendarParam !== '') {
-            if (false === in_array($nationalCalendarParam, $nationalCalendarKeys, true)) {
-                throw new \InvalidArgumentException(
-                    "Request failed. Requested national calendar '{$nationalCalendarParam}' is not supported. "
-                    . 'Supported national calendars are: ' . implode(', ', $nationalCalendarKeys)
-                );
-            }
-            $this->NationalCalendar   = $nationalCalendarParam;
-            $this->CalendarURL        = $this->CalendarURL . '/nation/' . $this->NationalCalendar;
-            $NationalCalendarMetadata = array_values(array_filter(
-                $nationalCalendars,
-                fn($nationalCalendar) => is_array($nationalCalendar)
-                    && isset($nationalCalendar['calendar_id'])
-                    && $nationalCalendar['calendar_id'] === $this->NationalCalendar
-            ))[0] ?? [];
-            if ($this->NationalCalendar !== 'VA' && is_array($NationalCalendarMetadata)) {
-                // TODO: allow to request a different locale among those that are supported by the requested calendar
-                $locales      = isset($NationalCalendarMetadata['locales']) && is_array($NationalCalendarMetadata['locales'])
-                    ? $NationalCalendarMetadata['locales']
-                    : [];
-                $this->Locale = isset($locales[0]) && is_string($locales[0]) ? $locales[0] : LitLocale::LATIN;
-            }
+    /**
+     * Selects the requested national calendar, and its first locale (the Vatican keeps the requested one).
+     *
+     * @throws \InvalidArgumentException when the API does not know the calendar.
+     */
+    private function applyNationalCalendar(string $calendarId): void
+    {
+        if ($calendarId === '') {
+            return;
         }
-
-        $diocesanCalendarParam = isset($_GET['diocesancalendar']) && is_string($_GET['diocesancalendar'])
-            ? $_GET['diocesancalendar']
-            : '';
-        if ($diocesanCalendarParam !== '') {
-            if (false === in_array($diocesanCalendarParam, $diocesanCalendarKeys, true)) {
-                throw new \InvalidArgumentException(
-                    "Request failed. Requested diocesan calendar '{$diocesanCalendarParam}' is not supported. "
-                    . 'Supported diocesan calendars are: ' . implode(', ', $diocesanCalendarKeys)
-                );
-            }
-            $this->DiocesanCalendar   = $diocesanCalendarParam;
-            $this->CalendarURL        = $this->CalendarURL . '/diocese/' . $this->DiocesanCalendar;
-            $DiocesanCalendarMetadata = array_values(array_filter(
-                $diocesanCalendars,
-                fn($diocesanCalendar) => is_array($diocesanCalendar)
-                    && isset($diocesanCalendar['calendar_id'])
-                    && $diocesanCalendar['calendar_id'] === $this->DiocesanCalendar
-            ))[0] ?? [];
-            $diocesanNation           = is_array($DiocesanCalendarMetadata) && isset($DiocesanCalendarMetadata['nation'])
-                && is_string($DiocesanCalendarMetadata['nation'])
-                ? $DiocesanCalendarMetadata['nation']
-                : '';
-            $NationalCalendarMetadata = array_values(array_filter(
-                $nationalCalendars,
-                fn($nationalCalendar) => is_array($nationalCalendar)
-                    && isset($nationalCalendar['calendar_id'])
-                    && $nationalCalendar['calendar_id'] === $diocesanNation
-            ))[0] ?? [];
+        $this->assertKnownCalendar($calendarId, 'national');
+        $this->NationalCalendar = $calendarId;
+        $this->CalendarURL     .= '/nation/' . $this->NationalCalendar;
+        if ($calendarId !== 'VA') {
             // TODO: allow to request a different locale among those that are supported by the requested calendar
-            if (is_array($NationalCalendarMetadata)) {
-                $locales      = isset($NationalCalendarMetadata['locales']) && is_array($NationalCalendarMetadata['locales'])
-                    ? $NationalCalendarMetadata['locales']
-                    : [];
-                $this->Locale = isset($locales[0]) && is_string($locales[0]) ? $locales[0] : LitLocale::LATIN;
+            $this->Locale = self::firstLocale($this->calendarMetadata('national_calendars', $calendarId));
+        }
+    }
+
+    /**
+     * Selects the requested diocesan calendar, and the first locale of its nation.
+     *
+     * @throws \InvalidArgumentException when the API does not know the calendar.
+     */
+    private function applyDiocesanCalendar(string $calendarId): void
+    {
+        if ($calendarId === '') {
+            return;
+        }
+        $this->assertKnownCalendar($calendarId, 'diocesan');
+        $this->DiocesanCalendar = $calendarId;
+        $this->CalendarURL     .= '/diocese/' . $this->DiocesanCalendar;
+        $diocese                = $this->calendarMetadata('diocesan_calendars', $calendarId);
+        $nation                 = isset($diocese['nation']) && is_string($diocese['nation']) ? $diocese['nation'] : '';
+        // TODO: allow to request a different locale among those that are supported by the requested calendar
+        $this->Locale = self::firstLocale($this->calendarMetadata('national_calendars', $nation));
+    }
+
+    /**
+     * @param 'national'|'diocesan' $kind
+     * @throws \InvalidArgumentException when the API's metadata does not list the calendar.
+     */
+    private function assertKnownCalendar(string $calendarId, string $kind): void
+    {
+        // Calendar ids are strings; anything else in decoded metadata is not a key to match or list.
+        $keys = array_values(array_filter($this->metadataList("{$kind}_calendars_keys"), 'is_string'));
+        if (false === in_array($calendarId, $keys, true)) {
+            throw new \InvalidArgumentException(
+                "Request failed. Requested {$kind} calendar '{$calendarId}' is not supported. "
+                . "Supported {$kind} calendars are: " . implode(', ', $keys)
+            );
+        }
+    }
+
+    /**
+     * The metadata of one calendar of a metadata list; [] when the list does not have it.
+     *
+     * @return array<mixed>
+     */
+    private function calendarMetadata(string $listKey, string $calendarId): array
+    {
+        foreach ($this->metadataList($listKey) as $calendar) {
+            if (is_array($calendar) && isset($calendar['calendar_id']) && $calendar['calendar_id'] === $calendarId) {
+                return $calendar;
             }
         }
+        return [];
+    }
 
-        $timezoneParam = isset($_GET['timezone']) && is_string($_GET['timezone']) ? $_GET['timezone'] : null;
-        if ($timezoneParam !== null && self::isValidTimezone($timezoneParam)) {
-            ini_set('date.timezone', $timezoneParam);
-        } else {
-            ini_set('date.timezone', 'Europe/Vatican');
-        }
+    /**
+     * The first locale a calendar's metadata lists; Latin when it lists none.
+     *
+     * @param array<mixed> $calendar
+     */
+    private static function firstLocale(array $calendar): string
+    {
+        $locales = isset($calendar['locales']) && is_array($calendar['locales']) ? $calendar['locales'] : [];
+        return isset($locales[0]) && is_string($locales[0]) ? $locales[0] : LitLocale::LATIN;
     }
 
     /**
@@ -620,6 +645,33 @@ class LiturgyOfTheDay
         return isset($this->LitCalMetadata[$key]) && is_array($this->LitCalMetadata[$key]) ? $this->LitCalMetadata[$key] : [];
     }
 
+    /** Sundays whose grade need not be said ("Feast of the Lord"): Ordinary Time, Advent, Lent and Easter. */
+    private const SUNDAY_TAG_PATTERNS = [
+        '/OrdSunday[0-9]{1,2}(_vigil){0,1}/',
+        '/Advent[1-4](_vigil){0,1}/',
+        '/Lent[1-5](_vigil){0,1}/',
+        '/Easter[1-7](_vigil){0,1}/'
+    ];
+
+    /**
+     * The Alexa voice and SSML language for each base locale; any other speaks with Joanna in the request's locale.
+     * https://developer.amazon.com/it-IT/docs/alexa/custom-skills/speech-synthesis-markup-language-ssml-reference.html#supported-locales-for-the-xmllang-attribute
+     */
+    private const VOICES = [
+        // Supported voices: Ivy, Joanna, Joey, Justin, Kendra, Kimberly, Matthew, Salli
+        'en' => ['Joanna', 'en-US'],
+        // Supported voices: Conchita, Enrique, Lucia
+        'es' => ['Conchita', 'es-ES'],
+        // Supported voices: Celine, Lea, Mathieu
+        'fr' => ['Celine', 'fr-FR'],
+        // Supported voice: Hans, Marlene, Vicki
+        'de' => ['Marlene', 'de-DE'],
+        // Supported voices: Carla, Giorgio, Bianca
+        'it' => ['Carla', 'it-IT'],
+        // Supported voices: Vitoria, Camila, Ricardo
+        'pt' => ['Vitoria', 'pt-BR'],
+    ];
+
     /**
      * Prepares the main text for a given LiturgicalEvent, given its index in the LitCalFeed array.
      *
@@ -632,191 +684,197 @@ class LiturgyOfTheDay
      */
     private function prepareMainText(LiturgicalEvent $event, int $idx): array
     {
-        $mainText = '';
-        $ssml     = null;
-        //Situations in which we don't need to actually state "Feast of the Lord":
-        $filterTagsDisplayGrade   = [
-            '/OrdSunday[0-9]{1,2}(_vigil){0,1}/',
-            '/Advent[1-4](_vigil){0,1}/',
-            '/Lent[1-5](_vigil){0,1}/',
-            '/Easter[1-7](_vigil){0,1}/'
-        ];
-        $isSundayOrdAdvLentEaster = false;
-        foreach ($filterTagsDisplayGrade as $pattern) {
-            if (preg_match($pattern, $event->tag) === 1) {
-                $isSundayOrdAdvLentEaster = true;
-                break;
-            }
-        }
-
-        if ($isSundayOrdAdvLentEaster) {
-            $startsWithRoman = self::detectRomanNumeral($event->name);
-            if ($startsWithRoman !== false) {
-                $replacement  = $this->numberFormatter->format($startsWithRoman);
-                $replacedName = preg_replace(self::ROMAN_NUMERAL_PATTERN_1_34, $replacement . ' ', $event->name);
-                $event->name  = $replacedName ?? $event->name;
-            }
+        $isSunday = self::isSundayOrdAdvLentEaster($event->tag);
+        if ($isSunday) {
+            $this->spellOutSundayNumber($event);
         }
 
         if ($event->grade === LitGrade::WEEKDAY->value) {
-            $mainText = _('Today is') . ' ' . $event->name . '.';
-        } else {
-            if ($event->isVigilMass) {
-                if ($isSundayOrdAdvLentEaster) {
-                    $mainText = sprintf(
-                        /**translators: 1. name of the festivity */
-                        _('This evening there will be a Vigil Mass for the %1$s.'),
-                        trim(str_replace(_('Vigil Mass'), '', $event->name))
-                    );
-                } else {
-                    $gradeEnum = LitGrade::tryFrom($event->grade);
-                    $mainText  = sprintf(
-                        /**translators: 1. grade of the festivity, 2. name of the festivity */
-                        _('This evening there will be a Vigil Mass for the %1$s %2$s.'),
-                        $gradeEnum?->i18n($this->Locale, false) ?? '',
-                        trim(str_replace(_('Vigil Mass'), '', $event->name))
-                    );
-                }
-            } elseif ($event->grade < LitGrade::HIGHER_SOLEMNITY->value) {
-                if ($event->displayGrade !== null) {
-                    if ($event->displayGrade === '') {
-                        $mainText = sprintf(
-                            /**translators: 1. (also|''), 2. name of the festivity */
-                            _('Today is %1$s the %2$s.'),
-                            ( $idx > 0 ? _('also') : '' ),
-                            $event->name
-                        );
-                    } else {
-                        $mainText = sprintf(
-                            /**translators: 1. (also|''), 2. grade of the festivity, 3. name of the festivity */
-                            _('Today is %1$s the %2$s of %3$s.'),
-                            ( $idx > 0 ? _('also') : '' ),
-                            $event->displayGrade,
-                            $event->name
-                        );
-                    }
-                } else {
-                    if ($event->grade === LitGrade::FEAST_LORD->value) {
-                        if ($isSundayOrdAdvLentEaster) {
-                            $mainText = sprintf(
-                                /**translators: CTXT: Sundays. 1. (also|''), 2. name of the festivity */
-                                _('Today is %1$s the %2$s.'),
-                                ( $idx > 0 ? _('also') : '' ),
-                                $event->name
-                            );
-                        } else {
-                            $mainText = sprintf(
-                                /**translators: CTXT: Feast of the Lord. 1. (also|''), 2. grade of the festivity, 3. name of the festivity */
-                                _('Today is %1$s the %2$s, %3$s.'),
-                                ( $idx > 0 ? _('also') : '' ),
-                                LitGrade::FEAST_LORD->i18n($this->Locale, false),
-                                $event->name
-                            );
-                        }
-                    } elseif (strpos($event->tag, 'SatMemBVM') !== false) {
-                        $mainText = sprintf(
-                            /**translators: CTXT: Saturday memorial BVM. 1. (also|''), 2. name of the festivity */
-                            _('Today is %1$s the %2$s.'),
-                            ( $idx > 0 ? _('also') : '' ),
-                            $event->name
-                        );
-                    } else {
-                        $gradeEnum = LitGrade::tryFrom($event->grade);
-                        $mainText  = sprintf(
-                            /**translators: CTXT: (optional) memorial or feast. 1. (also|''), 2. grade of the festivity, 3. name of the festivity */
-                            _('Today is %1$s the %2$s of %3$s.'),
-                            ( $idx > 0 ? _('also') : '' ),
-                            $gradeEnum?->i18n($this->Locale, false) ?? '',
-                            $event->name
-                        );
-                    }
-                }
+            return ['mainText' => _('Today is') . ' ' . $event->name . '.', 'ssml' => null];
+        }
 
-                $mainText = trim($mainText . ' ' . $this->commonPhrase($event));
-            } else {
-                $mainText = sprintf(
-                    /**translators: CTXT: higher grade solemnity with precedence over other solemnities. 1. (also|''), 2. name of the festivity  */
-                    _('Today is %1$s the day of %2$s.'),
-                    ( $idx > 0 ? _('also') : '' ),
-                    $event->name
-                );
-            }
+        $mainText = $this->celebrationSentence($event, $idx, $isSunday);
+        $mainText = preg_replace('/  +/', ' ', $mainText) ?? $mainText;
+        $mainText = $this->applyManualFixes($mainText);
+        return ['mainText' => $mainText, 'ssml' => $this->buildSsml($mainText)];
+    }
 
-            $mainText = preg_replace('/  +/', ' ', $mainText) ?? $mainText;
-            if (array_key_exists($this->baseLocale, LiturgyOfTheDay::MANUAL_FIXES)) {
-                foreach (LiturgyOfTheDay::MANUAL_FIXES[$this->baseLocale] as $pattern => $replacement) {
-                    $mainText = preg_replace($pattern, $replacement, $mainText) ?? $mainText;
-                }
-            }
-
-            // Create the <speak> root element
-            $speak      = new \SimpleXMLElement('<speak></speak>');
-            $voice      = $speak->addChild('voice');
-            $lang       = $voice->addChild('lang', htmlspecialchars($mainText, ENT_XML1, 'UTF-8'));
-            $namespaces = [
-                'xml' => 'http://www.w3.org/XML/1998/namespace'
-            ];
-            // translate PHP Locale identifier to Unicode BCP 47 locale identifiers
-            $locale = str_replace('_', '-', $this->Locale);
-            // https://developer.amazon.com/it-IT/docs/alexa/custom-skills/speech-synthesis-markup-language-ssml-reference.html#supported-locales-for-the-xmllang-attribute
-            switch ($this->baseLocale) {
-                case 'en':
-                    // Supported voices: Ivy, Joanna, Joey, Justin, Kendra, Kimberly, Matthew, Salli
-                    $voice->addAttribute('name', 'Joanna');
-                    $lang->addAttribute('xml:lang', 'en-US', $namespaces['xml']);
-                    break;
-                case 'es':
-                    // Supported voices: Conchita, Enrique, Lucia
-                    $voice->addAttribute('name', 'Conchita');
-                    $lang->addAttribute('xml:lang', 'es-ES', $namespaces['xml']);
-                    break;
-                case 'fr':
-                    // Supported voices: Celine, Lea, Mathieu
-                    $voice->addAttribute('name', 'Celine');
-                    $lang->addAttribute('xml:lang', 'fr-FR', $namespaces['xml']);
-                    break;
-                case 'de':
-                    // Supported voice: Hans, Marlene, Vicki
-                    $voice->addAttribute('name', 'Marlene');
-                    $lang->addAttribute('xml:lang', 'de-DE', $namespaces['xml']);
-                    break;
-                case 'it':
-                    // Supported voices: Carla, Giorgio, Bianca
-                    $voice->addAttribute('name', 'Carla');
-                    $lang->addAttribute('xml:lang', 'it-IT', $namespaces['xml']);
-                    break;
-                case 'pt':
-                    // Supported voices: Vitoria, Camila, Ricardo
-                    $voice->addAttribute('name', 'Vitoria');
-                    $lang->addAttribute('xml:lang', 'pt-BR', $namespaces['xml']);
-                    break;
-                default:
-                    $voice->addAttribute('name', 'Joanna');
-                    $lang->addAttribute('xml:lang', $locale, $namespaces['xml']);
-                    break;
-            }
-
-            // Convert SimpleXMLElement to DOMDocument
-            $dom                     = new \DOMDocument('1.0', 'UTF-8');
-            $dom->preserveWhiteSpace = false;
-            $dom->formatOutput       = false;
-            $speakXml                = $speak->asXML();
-            if ($speakXml !== false) {
-                $dom->loadXML($speakXml);
-                $ssml = $dom->saveXML($dom->documentElement);
-                if ($ssml !== false) {
-                    //Fix some phonetic pronunciations
-                    foreach (LiturgyOfTheDay::PHONETIC_PRONUNCATION_MAPPING as $key => $value) {
-                        if (preg_match($key, $mainText) === 1) {
-                            $ssml = preg_replace($key, $value, $ssml) ?? $ssml;
-                        }
-                    }
-                } else {
-                    $ssml = null;
-                }
+    private static function isSundayOrdAdvLentEaster(string $tag): bool
+    {
+        foreach (self::SUNDAY_TAG_PATTERNS as $pattern) {
+            if (preg_match($pattern, $tag) === 1) {
+                return true;
             }
         }
-        return ['mainText' => $mainText, 'ssml' => is_string($ssml) ? $ssml : null];
+        return false;
+    }
+
+    /**
+     * "XXIII Sunday …" reads as "Twenty-third Sunday …", in the language's own ordinal words.
+     */
+    private function spellOutSundayNumber(LiturgicalEvent $event): void
+    {
+        $startsWithRoman = self::detectRomanNumeral($event->name);
+        if ($startsWithRoman !== false) {
+            $replacement  = $this->numberFormatter->format($startsWithRoman);
+            $replacedName = preg_replace(self::ROMAN_NUMERAL_PATTERN_1_34, $replacement . ' ', $event->name);
+            $event->name  = $replacedName ?? $event->name;
+        }
+    }
+
+    /**
+     * The sentence for anything above a weekday: a vigil Mass, a celebration below a higher solemnity (with its
+     * Common), or a higher solemnity.
+     */
+    private function celebrationSentence(LiturgicalEvent $event, int $idx, bool $isSunday): string
+    {
+        if ($event->isVigilMass) {
+            return $this->vigilSentence($event, $isSunday);
+        }
+        if ($event->grade < LitGrade::HIGHER_SOLEMNITY->value) {
+            return trim($this->daySentence($event, $idx, $isSunday) . ' ' . $this->commonPhrase($event));
+        }
+        return sprintf(
+            /**translators: CTXT: higher grade solemnity with precedence over other solemnities. 1. (also|''), 2. name of the festivity  */
+            _('Today is %1$s the day of %2$s.'),
+            $this->also($idx),
+            $event->name
+        );
+    }
+
+    private function vigilSentence(LiturgicalEvent $event, bool $isSunday): string
+    {
+        $name = trim(str_replace(_('Vigil Mass'), '', $event->name));
+        if ($isSunday) {
+            return sprintf(
+                /**translators: 1. name of the festivity */
+                _('This evening there will be a Vigil Mass for the %1$s.'),
+                $name
+            );
+        }
+        return sprintf(
+            /**translators: 1. grade of the festivity, 2. name of the festivity */
+            _('This evening there will be a Vigil Mass for the %1$s %2$s.'),
+            $this->gradeLabel($event->grade),
+            $name
+        );
+    }
+
+    /**
+     * The sentence for a celebration below a higher solemnity, before its Common.
+     */
+    private function daySentence(LiturgicalEvent $event, int $idx, bool $isSunday): string
+    {
+        if ($event->displayGrade !== null) {
+            return $this->displayGradeSentence($event, $idx, $event->displayGrade);
+        }
+        if ($event->grade === LitGrade::FEAST_LORD->value) {
+            return $isSunday
+                ? sprintf(
+                    /**translators: CTXT: Sundays. 1. (also|''), 2. name of the festivity */
+                    _('Today is %1$s the %2$s.'),
+                    $this->also($idx),
+                    $event->name
+                )
+                : sprintf(
+                    /**translators: CTXT: Feast of the Lord. 1. (also|''), 2. grade of the festivity, 3. name of the festivity */
+                    _('Today is %1$s the %2$s, %3$s.'),
+                    $this->also($idx),
+                    LitGrade::FEAST_LORD->i18n($this->Locale, false),
+                    $event->name
+                );
+        }
+        if (strpos($event->tag, 'SatMemBVM') !== false) {
+            return sprintf(
+                /**translators: CTXT: Saturday memorial BVM. 1. (also|''), 2. name of the festivity */
+                _('Today is %1$s the %2$s.'),
+                $this->also($idx),
+                $event->name
+            );
+        }
+        return sprintf(
+            /**translators: CTXT: (optional) memorial or feast. 1. (also|''), 2. grade of the festivity, 3. name of the festivity */
+            _('Today is %1$s the %2$s of %3$s.'),
+            $this->also($idx),
+            $this->gradeLabel($event->grade),
+            $event->name
+        );
+    }
+
+    /**
+     * The sentence when the API gives the grade as it should be displayed ('' when it should not be said).
+     */
+    private function displayGradeSentence(LiturgicalEvent $event, int $idx, string $displayGrade): string
+    {
+        if ($displayGrade === '') {
+            return sprintf(
+                /**translators: 1. (also|''), 2. name of the festivity */
+                _('Today is %1$s the %2$s.'),
+                $this->also($idx),
+                $event->name
+            );
+        }
+        return sprintf(
+            /**translators: 1. (also|''), 2. grade of the festivity, 3. name of the festivity */
+            _('Today is %1$s the %2$s of %3$s.'),
+            $this->also($idx),
+            $displayGrade,
+            $event->name
+        );
+    }
+
+    /**
+     * "also" for every celebration of the day after the first.
+     */
+    private function also(int $idx): string
+    {
+        return $idx > 0 ? _('also') : '';
+    }
+
+    private function gradeLabel(int $grade): string
+    {
+        return LitGrade::tryFrom($grade)?->i18n($this->Locale, false) ?? '';
+    }
+
+    private function applyManualFixes(string $mainText): string
+    {
+        foreach (LiturgyOfTheDay::MANUAL_FIXES[$this->baseLocale] ?? [] as $pattern => $replacement) {
+            $mainText = preg_replace($pattern, $replacement, $mainText) ?? $mainText;
+        }
+        return $mainText;
+    }
+
+    /**
+     * The SSML for the main text, in the voice for the locale, with the phonetic fixes; null if it cannot be built.
+     */
+    private function buildSsml(string $mainText): ?string
+    {
+        $speak                  = new \SimpleXMLElement('<speak></speak>');
+        $voice                  = $speak->addChild('voice');
+        $lang                   = $voice->addChild('lang', htmlspecialchars($mainText, ENT_XML1, 'UTF-8'));
+        [$voiceName, $language] = self::VOICES[$this->baseLocale] ?? ['Joanna', str_replace('_', '-', $this->Locale)];
+        $voice->addAttribute('name', $voiceName);
+        $lang->addAttribute('xml:lang', $language, 'http://www.w3.org/XML/1998/namespace');
+
+        $speakXml = $speak->asXML();
+        if ($speakXml === false) {
+            return null;
+        }
+        $dom                     = new \DOMDocument('1.0', 'UTF-8');
+        $dom->preserveWhiteSpace = false;
+        $dom->formatOutput       = false;
+        $dom->loadXML($speakXml);
+        $ssml = $dom->saveXML($dom->documentElement);
+        if ($ssml === false) {
+            return null;
+        }
+        // Fix some phonetic pronunciations
+        foreach (LiturgyOfTheDay::PHONETIC_PRONUNCATION_MAPPING as $key => $value) {
+            if (preg_match($key, $mainText) === 1) {
+                $ssml = preg_replace($key, $value, $ssml) ?? $ssml;
+            }
+        }
+        return $ssml;
     }
 
     /**
