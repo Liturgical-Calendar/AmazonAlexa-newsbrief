@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 02:25+0000\n"
-"PO-Revision-Date: 2026-12-21 02:34+0000\n"
+"PO-Revision-Date: 2026-12-21 02:40+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Hungarian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/alexa-newsbrief/hu/>\n"
@@ -36,7 +36,7 @@ msgstr "Ma %1$s %2$s napja van."
 
 #: src/LiturgyOfTheDay.php:747
 msgid "Vigil Mass"
-msgstr "Vigilézis mise"
+msgstr "Vigília mise"
 
 #. translators: 1. name of the festivity
 #: src/LiturgyOfTheDay.php:751
@@ -84,7 +84,7 @@ msgstr "zöld"
 #. translators: context = liturgical color
 #: src/Enum/LitColor.php:42
 msgid "purple"
-msgstr "lila"
+msgstr "viola"
 
 #. translators: context = liturgical color
 #: src/Enum/LitColor.php:44
@@ -103,11 +103,11 @@ msgstr "rózsaszín"
 
 #: src/Enum/LitGrade.php:97
 msgid "weekday"
-msgstr "hétköznap"
+msgstr "köznap"
 
 #: src/Enum/LitGrade.php:102
 msgid "Commemoration"
-msgstr "Emlékezés"
+msgstr "Megemlékezés"
 
 #: src/Enum/LitGrade.php:107
 msgid "Optional memorial"
@@ -115,7 +115,7 @@ msgstr "Választható emléknap"
 
 #: src/Enum/LitGrade.php:112
 msgid "Memorial"
-msgstr "Emléknap"
+msgstr "Kötelező emléknap"
 
 #: src/Enum/LitGrade.php:117
 msgid "FEAST"
@@ -123,7 +123,7 @@ msgstr "ÜNNEP"
 
 #: src/Enum/LitGrade.php:122
 msgid "FEAST OF THE LORD"
-msgstr "AZ ÚR ÜNNEPE"
+msgstr "Urunk ünnepe"
 
 #: src/Enum/LitGrade.php:127
 msgid "SOLEMNITY"
