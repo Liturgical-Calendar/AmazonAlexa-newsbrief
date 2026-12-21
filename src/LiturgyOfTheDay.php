@@ -281,7 +281,8 @@ class LiturgyOfTheDay
 
         $nationalCalendarKeys = isset($this->LitCalMetadata['national_calendars_keys'])
             && is_array($this->LitCalMetadata['national_calendars_keys'])
-            ? $this->LitCalMetadata['national_calendars_keys']
+            // Calendar ids are strings; anything else in decoded metadata is not a key to match or list.
+            ? array_values(array_filter($this->LitCalMetadata['national_calendars_keys'], 'is_string'))
             : [];
         $nationalCalendars    = isset($this->LitCalMetadata['national_calendars'])
             && is_array($this->LitCalMetadata['national_calendars'])
@@ -289,9 +290,10 @@ class LiturgyOfTheDay
             : [];
         $diocesanCalendarKeys = isset($this->LitCalMetadata['diocesan_calendars_keys'])
             && is_array($this->LitCalMetadata['diocesan_calendars_keys'])
-            ? $this->LitCalMetadata['diocesan_calendars_keys']
+            // Calendar ids are strings; anything else in decoded metadata is not a key to match or list.
+            ? array_values(array_filter($this->LitCalMetadata['diocesan_calendars_keys'], 'is_string'))
             : [];
-        $diocesanCalendars    = isset($this->LitCalMetadata['diocesan_calendars'])
+        $diocesanCalendars = isset($this->LitCalMetadata['diocesan_calendars'])
             && is_array($this->LitCalMetadata['diocesan_calendars'])
             ? $this->LitCalMetadata['diocesan_calendars']
             : [];
