@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 02:25+0000\n"
-"PO-Revision-Date: 2026-12-21 02:24+0000\n"
+"PO-Revision-Date: 2026-12-21 02:34+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Croatian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/alexa-newsbrief/hr/>\n"
@@ -101,7 +101,7 @@ msgstr "crvena"
 #. translators: context = liturgical color
 #: src/Enum/LitColor.php:48
 msgid "rose"
-msgstr "ruža"
+msgstr "ružičasta"
 
 #: src/Enum/LitGrade.php:97
 msgid "weekday"
@@ -113,7 +113,7 @@ msgstr "Spomen"
 
 #: src/Enum/LitGrade.php:107
 msgid "Optional memorial"
-msgstr "Slobodni spomen"
+msgstr "Neobvezatni spomendan"
 
 #: src/Enum/LitGrade.php:112
 msgid "Memorial"
@@ -125,11 +125,11 @@ msgstr "BLAGDAN"
 
 #: src/Enum/LitGrade.php:122
 msgid "FEAST OF THE LORD"
-msgstr "SVETKOVINA GOSPODINA"
+msgstr "GOSPODNJI BLAGDAN"
 
 #: src/Enum/LitGrade.php:127
 msgid "SOLEMNITY"
-msgstr "SVEČANOST"
+msgstr "SVETKOVINA"
 
 #: src/Enum/LitGrade.php:132
 msgid "celebration with precedence over solemnities"
