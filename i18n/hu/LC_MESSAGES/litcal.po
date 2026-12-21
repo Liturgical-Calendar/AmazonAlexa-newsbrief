@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-03 21:47+0000\n"
+"POT-Creation-Date: 2026-12-21 02:25+0000\n"
 "PO-Revision-Date: 2026-12-21 02:24+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Hungarian <https://translate.johnromanodorazio.com/projects/"
@@ -20,64 +20,61 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.8.1\n"
 
-#: src/LiturgyOfTheDay.php:597
+#: src/LiturgyOfTheDay.php:609
 msgid "Liturgy of the Day"
 msgstr "Napi liturgia"
 
-#: src/LiturgyOfTheDay.php:656
+#: src/LiturgyOfTheDay.php:693
 msgid "Today is"
 msgstr "Ma"
 
+#. translators: CTXT: higher grade solemnity with precedence over other solemnities. 1. (also|''), 2. name of the festivity
+#: src/LiturgyOfTheDay.php:739
+#, php-format
+msgid "Today is %1$s the day of %2$s."
+msgstr "Ma %1$s %2$s napja van."
+
+#: src/LiturgyOfTheDay.php:747
+msgid "Vigil Mass"
+msgstr "Vigília mise"
+
 #. translators: 1. name of the festivity
-#: src/LiturgyOfTheDay.php:662
+#: src/LiturgyOfTheDay.php:751
 #, php-format
 msgid "This evening there will be a Vigil Mass for the %1$s."
 msgstr "Ma este vigíliás mise lesz: %1$s."
 
-#: src/LiturgyOfTheDay.php:663 src/LiturgyOfTheDay.php:671
-msgid "Vigil Mass"
-msgstr "Vigília mise"
-
 #. translators: 1. grade of the festivity, 2. name of the festivity
-#: src/LiturgyOfTheDay.php:669
+#: src/LiturgyOfTheDay.php:757
 #, php-format
 msgid "This evening there will be a Vigil Mass for the %1$s %2$s."
 msgstr "Ma este vigíliás mise lesz: %1$s, %2$s."
 
-#. translators: 1. (also|''), 2. name of the festivity
 #. translators: CTXT: Sundays. 1. (also|''), 2. name of the festivity
 #. translators: CTXT: Saturday memorial BVM. 1. (also|''), 2. name of the festivity
-#: src/LiturgyOfTheDay.php:679 src/LiturgyOfTheDay.php:697
-#: src/LiturgyOfTheDay.php:713
+#. translators: 1. (also|''), 2. name of the festivity
+#: src/LiturgyOfTheDay.php:775 src/LiturgyOfTheDay.php:790
+#: src/LiturgyOfTheDay.php:812
 #, php-format
 msgid "Today is %1$s the %2$s."
 msgstr "Ma %1$s %2$s van."
 
-#: src/LiturgyOfTheDay.php:680 src/LiturgyOfTheDay.php:687
-#: src/LiturgyOfTheDay.php:698 src/LiturgyOfTheDay.php:705
-#: src/LiturgyOfTheDay.php:714 src/LiturgyOfTheDay.php:722
-#: src/LiturgyOfTheDay.php:736
-msgid "also"
-msgstr "egyúttal"
-
-#. translators: 1. (also|''), 2. grade of the festivity, 3. name of the festivity
-#. translators: CTXT: (optional) memorial or feast. 1. (also|''), 2. grade of the festivity, 3. name of the festivity
-#: src/LiturgyOfTheDay.php:686 src/LiturgyOfTheDay.php:721
-#, php-format
-msgid "Today is %1$s the %2$s of %3$s."
-msgstr "Ma %1$s %3$s (%2$s) van."
-
 #. translators: CTXT: Feast of the Lord. 1. (also|''), 2. grade of the festivity, 3. name of the festivity
-#: src/LiturgyOfTheDay.php:704
+#: src/LiturgyOfTheDay.php:781
 #, php-format
 msgid "Today is %1$s the %2$s, %3$s."
 msgstr "Ma %1$s %2$s van, %3$s."
 
-#. translators: CTXT: higher grade solemnity with precedence over other solemnities. 1. (also|''), 2. name of the festivity
-#: src/LiturgyOfTheDay.php:735
+#. translators: CTXT: (optional) memorial or feast. 1. (also|''), 2. grade of the festivity, 3. name of the festivity
+#. translators: 1. (also|''), 2. grade of the festivity, 3. name of the festivity
+#: src/LiturgyOfTheDay.php:797 src/LiturgyOfTheDay.php:819
 #, php-format
-msgid "Today is %1$s the day of %2$s."
-msgstr "Ma %1$s %2$s napja van."
+msgid "Today is %1$s the %2$s of %3$s."
+msgstr "Ma %1$s %3$s (%2$s) van."
+
+#: src/LiturgyOfTheDay.php:831
+msgid "also"
+msgstr "egyúttal"
 
 #. translators: context = liturgical color
 #: src/Enum/LitColor.php:40
@@ -103,213 +100,6 @@ msgstr "piros"
 #: src/Enum/LitColor.php:48
 msgid "rose"
 msgstr "rózsa"
-
-#: src/Enum/LitCommon.php:196
-msgid "Proper"
-msgstr "Proprium"
-
-#. translators: context = from the Common of nn
-#: src/Enum/LitCommon.php:198
-msgid "Dedication of a Church"
-msgstr "A templom felszentelése"
-
-#. translators: context = from the Common of nn
-#: src/Enum/LitCommon.php:200
-msgid "Blessed Virgin Mary"
-msgstr "Boldogságos Szűz Mária"
-
-#. translators: context = from the Common of nn
-#: src/Enum/LitCommon.php:202
-msgid "Martyrs"
-msgstr "Mártírok"
-
-#. translators: context = from the Common of nn
-#: src/Enum/LitCommon.php:204
-msgid "Pastors"
-msgstr "Pásztorok"
-
-#. translators: context = from the Common of nn
-#: src/Enum/LitCommon.php:206
-msgid "Doctors"
-msgstr "Orvosok"
-
-#. translators: context = from the Common of nn
-#: src/Enum/LitCommon.php:208
-msgid "Virgins"
-msgstr "Szűzek"
-
-#. translators: context = from the Common of nn
-#: src/Enum/LitCommon.php:210
-msgid "Holy Men and Women"
-msgstr "Szent férfiak és nők"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:212
-msgid "For One Martyr"
-msgstr "Egy mártírért"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:214
-msgid "For Several Martyrs"
-msgstr "Több mártírért"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:216
-msgid "For Missionary Martyrs"
-msgstr "Misszionárius mártírok"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:218
-msgid "For One Missionary Martyr"
-msgstr "Egy misszionárius mártírért"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:220
-msgid "For Several Missionary Martyrs"
-msgstr "Néhány misszionárius mártírok"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:222
-msgid "For a Virgin Martyr"
-msgstr "Egy szűz mártírért"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:224
-msgid "For a Holy Woman Martyr"
-msgstr "Egy szent női mártírért"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:226
-msgid "For a Pope"
-msgstr "Egy pápa érdekében"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:228
-msgid "For a Bishop"
-msgstr "Egy püspökért"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:230
-msgid "For One Pastor"
-msgstr "Egy lelkipásztorért"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:232
-msgid "For Several Pastors"
-msgstr "Néhány lelkipásztorért"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:234
-msgid "For Founders of a Church"
-msgstr "Egyház alapítóiért"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:236
-msgid "For One Founder"
-msgstr "Egy alapítóért"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:238
-msgid "For Several Founders"
-msgstr "Több alapítóért"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:240
-msgid "For Missionaries"
-msgstr "Misszionáriusokért"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:242
-msgid "For One Virgin"
-msgstr "Egy szűzért"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:244
-msgid "For Several Virgins"
-msgstr "Több szűzért"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:246
-msgid "For Several Saints"
-msgstr "Több szentért"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:248
-msgid "For One Saint"
-msgstr "Egy szentért"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:250
-msgid "For an Abbot"
-msgstr "Egy apátért"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:252
-msgid "For a Monk"
-msgstr "Egy szerzetesért"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:254
-msgid "For a Nun"
-msgstr "Egy apácaért"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:256
-msgid "For Religious"
-msgstr "Vallásosokért"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:258
-msgid "For Those Who Practiced Works of Mercy"
-msgstr "Azokért, akik az irgalmasság cselekedeteit gyakorolták"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:260
-msgid "For Educators"
-msgstr "Oktatókért"
-
-#. translators: context = from the Common of nn: nn
-#: src/Enum/LitCommon.php:262
-msgid "For Holy Women"
-msgstr "Szent Asszonyokért"
-
-#. translators: (singular feminine) glue between "From the Common" and the actual common. Latin: leave empty!
-#: src/Enum/LitCommon.php:281
-msgctxt "(SING_FEMM)"
-msgid "of the"
-msgstr ""
-
-#. translators: (plural feminine) glue between "From the Common" and the actual common. Latin: leave empty!
-#: src/Enum/LitCommon.php:283
-msgctxt "(PLUR_FEMM)"
-msgid "of"
-msgstr ""
-
-#. translators: (plural masculine) glue between "From the Common" and the actual common. Latin: leave empty!
-#: src/Enum/LitCommon.php:285
-msgctxt "(PLUR_MASC)"
-msgid "of"
-msgstr ""
-
-#. translators: (singular masculine) glue between "From the Common" and the actual common. Latin: leave empty!
-#: src/Enum/LitCommon.php:287
-msgctxt "(SING_MASC)"
-msgid "of the"
-msgstr ""
-
-#: src/Enum/LitCommon.php:362
-msgid "From the Proper of the festivity"
-msgstr "Az ünnep saját részeiből"
-
-#: src/Enum/LitCommon.php:375
-msgid "From the Common"
-msgstr "A Közösből"
-
-#. translators: when there are multiple possible commons, this will be the glue "or from the common of..."
-#. translators: when there are multiple possible masses, this will be the glue "or Mass for..."
-#: src/Enum/LitCommon.php:391 src/Enum/LitCommon.php:412
-msgid "or"
-msgstr "vagy"
 
 #: src/Enum/LitGrade.php:97
 msgid "weekday"
@@ -342,3 +132,114 @@ msgstr "FŐÜNNEP"
 #: src/Enum/LitGrade.php:132
 msgid "celebration with precedence over solemnities"
 msgstr "A főünnepeknél elsőbbséget élvező ünneplés"
+
+#~ msgid "Proper"
+#~ msgstr "Proprium"
+
+#~ msgid "Dedication of a Church"
+#~ msgstr "A templom felszentelése"
+
+#~ msgid "Blessed Virgin Mary"
+#~ msgstr "Boldogságos Szűz Mária"
+
+#~ msgid "Martyrs"
+#~ msgstr "Mártírok"
+
+#~ msgid "Pastors"
+#~ msgstr "Pásztorok"
+
+#~ msgid "Doctors"
+#~ msgstr "Orvosok"
+
+#~ msgid "Virgins"
+#~ msgstr "Szűzek"
+
+#~ msgid "Holy Men and Women"
+#~ msgstr "Szent férfiak és nők"
+
+#~ msgid "For One Martyr"
+#~ msgstr "Egy mártírért"
+
+#~ msgid "For Several Martyrs"
+#~ msgstr "Több mártírért"
+
+#~ msgid "For Missionary Martyrs"
+#~ msgstr "Misszionárius mártírok"
+
+#~ msgid "For One Missionary Martyr"
+#~ msgstr "Egy misszionárius mártírért"
+
+#~ msgid "For Several Missionary Martyrs"
+#~ msgstr "Néhány misszionárius mártírok"
+
+#~ msgid "For a Virgin Martyr"
+#~ msgstr "Egy szűz mártírért"
+
+#~ msgid "For a Holy Woman Martyr"
+#~ msgstr "Egy szent női mártírért"
+
+#~ msgid "For a Pope"
+#~ msgstr "Egy pápa érdekében"
+
+#~ msgid "For a Bishop"
+#~ msgstr "Egy püspökért"
+
+#~ msgid "For One Pastor"
+#~ msgstr "Egy lelkipásztorért"
+
+#~ msgid "For Several Pastors"
+#~ msgstr "Néhány lelkipásztorért"
+
+#~ msgid "For Founders of a Church"
+#~ msgstr "Egyház alapítóiért"
+
+#~ msgid "For One Founder"
+#~ msgstr "Egy alapítóért"
+
+#~ msgid "For Several Founders"
+#~ msgstr "Több alapítóért"
+
+#~ msgid "For Missionaries"
+#~ msgstr "Misszionáriusokért"
+
+#~ msgid "For One Virgin"
+#~ msgstr "Egy szűzért"
+
+#~ msgid "For Several Virgins"
+#~ msgstr "Több szűzért"
+
+#~ msgid "For Several Saints"
+#~ msgstr "Több szentért"
+
+#~ msgid "For One Saint"
+#~ msgstr "Egy szentért"
+
+#~ msgid "For an Abbot"
+#~ msgstr "Egy apátért"
+
+#~ msgid "For a Monk"
+#~ msgstr "Egy szerzetesért"
+
+#~ msgid "For a Nun"
+#~ msgstr "Egy apácaért"
+
+#~ msgid "For Religious"
+#~ msgstr "Vallásosokért"
+
+#~ msgid "For Those Who Practiced Works of Mercy"
+#~ msgstr "Azokért, akik az irgalmasság cselekedeteit gyakorolták"
+
+#~ msgid "For Educators"
+#~ msgstr "Oktatókért"
+
+#~ msgid "For Holy Women"
+#~ msgstr "Szent Asszonyokért"
+
+#~ msgid "From the Proper of the festivity"
+#~ msgstr "Az ünnep saját részeiből"
+
+#~ msgid "From the Common"
+#~ msgstr "A Közösből"
+
+#~ msgid "or"
+#~ msgstr "vagy"
