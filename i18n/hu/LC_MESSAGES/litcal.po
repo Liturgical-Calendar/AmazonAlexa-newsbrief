@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 02:25+0000\n"
-"PO-Revision-Date: 2026-12-21 02:24+0000\n"
+"PO-Revision-Date: 2026-12-21 02:34+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Hungarian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/alexa-newsbrief/hu/>\n"
@@ -36,7 +36,7 @@ msgstr "Ma %1$s %2$s napja van."
 
 #: src/LiturgyOfTheDay.php:747
 msgid "Vigil Mass"
-msgstr "Vigília mise"
+msgstr "Vigilézis mise"
 
 #. translators: 1. name of the festivity
 #: src/LiturgyOfTheDay.php:751
@@ -99,7 +99,7 @@ msgstr "piros"
 #. translators: context = liturgical color
 #: src/Enum/LitColor.php:48
 msgid "rose"
-msgstr "rózsa"
+msgstr "rózsaszín"
 
 #: src/Enum/LitGrade.php:97
 msgid "weekday"
@@ -111,7 +111,7 @@ msgstr "Emlékezés"
 
 #: src/Enum/LitGrade.php:107
 msgid "Optional memorial"
-msgstr "Válásztható emléknap"
+msgstr "Választható emléknap"
 
 #: src/Enum/LitGrade.php:112
 msgid "Memorial"
