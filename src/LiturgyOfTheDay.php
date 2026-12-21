@@ -4,7 +4,6 @@ namespace LiturgicalCalendar\AlexaNewsBrief;
 
 use GuzzleHttp\Client;
 use Laminas\HttpHandlerRunner\Emitter\SapiEmitter;
-use LiturgicalCalendar\AlexaNewsBrief\Enum\LitCommon;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Psr\SimpleCache\CacheInterface;
 use LiturgicalCalendar\AlexaNewsBrief\Enum\LitGrade;
@@ -279,24 +278,10 @@ class LiturgyOfTheDay
             ? ( \Locale::canonicalize($localeParam) ?? LitLocale::LATIN )
             : LitLocale::LATIN;
 
-        $nationalCalendarKeys = isset($this->LitCalMetadata['national_calendars_keys'])
-            && is_array($this->LitCalMetadata['national_calendars_keys'])
-            // Calendar ids are strings; anything else in decoded metadata is not a key to match or list.
-            ? array_values(array_filter($this->LitCalMetadata['national_calendars_keys'], 'is_string'))
-            : [];
-        $nationalCalendars    = isset($this->LitCalMetadata['national_calendars'])
-            && is_array($this->LitCalMetadata['national_calendars'])
-            ? $this->LitCalMetadata['national_calendars']
-            : [];
-        $diocesanCalendarKeys = isset($this->LitCalMetadata['diocesan_calendars_keys'])
-            && is_array($this->LitCalMetadata['diocesan_calendars_keys'])
-            // Calendar ids are strings; anything else in decoded metadata is not a key to match or list.
-            ? array_values(array_filter($this->LitCalMetadata['diocesan_calendars_keys'], 'is_string'))
-            : [];
-        $diocesanCalendars = isset($this->LitCalMetadata['diocesan_calendars'])
-            && is_array($this->LitCalMetadata['diocesan_calendars'])
-            ? $this->LitCalMetadata['diocesan_calendars']
-            : [];
+        $nationalCalendarKeys = array_values(array_filter($this->metadataList('national_calendars_keys'), 'is_string'));
+        $nationalCalendars    = $this->metadataList('national_calendars');
+        $diocesanCalendarKeys = array_values(array_filter($this->metadataList('diocesan_calendars_keys'), 'is_string'));
+        $diocesanCalendars    = $this->metadataList('diocesan_calendars');
 
         $nationalCalendarParam = isset($_GET['nationalcalendar']) && is_string($_GET['nationalcalendar'])
             ? $_GET['nationalcalendar']
@@ -617,6 +602,25 @@ class LiturgyOfTheDay
     }
 
     /**
+     * The Common a celebration below the rank of Feast is said from, as the API words it in the requested language,
+     * Latin included; '' for the Proper, a higher rank, or when the API sent none. No phrase is built here.
+     */
+    private function commonPhrase(LiturgicalEvent $event): string
+    {
+        return $event->grade < LitGrade::FEAST->value ? $event->commonLcl : '';
+    }
+
+    /**
+     * A list from the calendars metadata; [] when the API did not send it.
+     *
+     * @return array<mixed>
+     */
+    private function metadataList(string $key): array
+    {
+        return isset($this->LitCalMetadata[$key]) && is_array($this->LitCalMetadata[$key]) ? $this->LitCalMetadata[$key] : [];
+    }
+
+    /**
      * Prepares the main text for a given LiturgicalEvent, given its index in the LitCalFeed array.
      *
      * This function takes into account the grade of the event and its relative position in the LitCalFeed array
@@ -728,14 +732,7 @@ class LiturgyOfTheDay
                     }
                 }
 
-                // The API words the Common in the requested language, Latin included: no phrase is built here.
-                if (
-                    $event->grade < LitGrade::FEAST->value
-                    && !in_array(LitCommon::PROPRIO->value, $event->common, true)
-                    && $event->commonLcl !== ''
-                ) {
-                    $mainText = $mainText . ' ' . $event->commonLcl;
-                }
+                $mainText = trim($mainText . ' ' . $this->commonPhrase($event));
             } else {
                 $mainText = sprintf(
                     /**translators: CTXT: higher grade solemnity with precedence over other solemnities. 1. (also|''), 2. name of the festivity  */

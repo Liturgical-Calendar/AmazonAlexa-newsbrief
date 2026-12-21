@@ -31,7 +31,7 @@ class LiturgicalEvent
 
     /** @var array<string> */
     public array $common;
-    /** The Common (or Mass for various needs) as the API words it, in the requested language; '' when none. */
+    /** The Common (or Mass for various needs) as the API words it, in the requested language; '' for the Proper or none. */
     public string $commonLcl;
     public string $liturgicalYear;
     public bool $isVigilMass;
@@ -56,39 +56,41 @@ class LiturgicalEvent
      */
     public function __construct(array $event)
     {
-        $eventKey     = is_string($event['event_key']) ? $event['event_key'] : '';
-        $name         = is_string($event['name']) ? $event['name'] : '';
-        $date         = is_string($event['date']) ? $event['date'] : 'now';
-        $color        = is_array($event['color']) ? $event['color'] : [];
-        $type         = is_string($event['type']) ? $event['type'] : '';
-        $grade        = is_int($event['grade']) ? $event['grade'] : -1;
-        $displayGrade = isset($event['grade_display']) && is_string($event['grade_display'])
-            ? $event['grade_display']
-            : null;
-        $common       = is_array($event['common']) ? $event['common'] : [];
-        $commonLcl    = isset($event['common_lcl']) && is_string($event['common_lcl']) ? $event['common_lcl'] : '';
-        $liturgYear   = isset($event['liturgical_year']) && is_string($event['liturgical_year'])
-            ? $event['liturgical_year']
-            : '';
-        $isVigilMass  = isset($event['is_vigil_mass']) && is_bool($event['is_vigil_mass'])
-            ? $event['is_vigil_mass']
-            : false;
-
+        $type  = self::stringField($event, 'type');
+        $grade = isset($event['grade']) && is_int($event['grade']) ? $event['grade'] : -1;
         /** @var array<string> $colorStrings */
-        $colorStrings = array_filter($color, 'is_string');
+        $colorStrings = array_filter(self::arrayField($event, 'color'), 'is_string');
         /** @var array<string> $commonStrings */
-        $commonStrings = array_filter($common, 'is_string');
+        $commonStrings = array_filter(self::arrayField($event, 'common'), 'is_string');
 
-        $this->tag            = $eventKey;
-        $this->name           = $name;
-        $this->date           = new \DateTime($date);
-        $this->color          = LitColor::areValid($colorStrings) ? $colorStrings : ['???'];
-        $this->type           = LitEventType::isValid($type) ? $type : '';
-        $this->grade          = LitGrade::isValid($grade) ? $grade : -1;
-        $this->displayGrade   = $displayGrade;
-        $this->common         = LitCommon::areValidCommons($commonStrings) ? $commonStrings : [];
-        $this->commonLcl      = $commonLcl;
-        $this->liturgicalYear = $liturgYear;
-        $this->isVigilMass    = $isVigilMass;
+        $this->tag          = self::stringField($event, 'event_key');
+        $this->name         = self::stringField($event, 'name');
+        $this->date         = new \DateTime(self::stringField($event, 'date', 'now'));
+        $this->color        = LitColor::areValid($colorStrings) ? $colorStrings : ['???'];
+        $this->type         = LitEventType::isValid($type) ? $type : '';
+        $this->grade        = LitGrade::isValid($grade) ? $grade : -1;
+        $this->displayGrade = isset($event['grade_display']) && is_string($event['grade_display']) ? $event['grade_display'] : null;
+        $this->common       = LitCommon::areValidCommons($commonStrings) ? $commonStrings : [];
+        // Decided on the raw values, so a Common this skill does not know yet cannot hide the Proper.
+        $this->commonLcl      = in_array(LitCommon::PROPRIO->value, $commonStrings, true) ? '' : self::stringField($event, 'common_lcl');
+        $this->liturgicalYear = self::stringField($event, 'liturgical_year');
+        $this->isVigilMass    = ( $event['is_vigil_mass'] ?? false ) === true;
+    }
+
+    /**
+     * @param array<string, mixed> $event
+     */
+    private static function stringField(array $event, string $key, string $default = ''): string
+    {
+        return isset($event[$key]) && is_string($event[$key]) ? $event[$key] : $default;
+    }
+
+    /**
+     * @param array<string, mixed> $event
+     * @return array<mixed>
+     */
+    private static function arrayField(array $event, string $key): array
+    {
+        return isset($event[$key]) && is_array($event[$key]) ? $event[$key] : [];
     }
 }
