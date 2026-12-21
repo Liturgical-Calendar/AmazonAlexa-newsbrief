@@ -726,8 +726,13 @@ class LiturgyOfTheDay
                     }
                 }
 
-                if ($event->grade < LitGrade::FEAST->value && !in_array(LitCommon::PROPRIO->value, $event->common, true)) {
-                    $mainText = $mainText . ' ' . LitCommon::toReadableString($event->common, $this->Locale);
+                // The API words the Common in the requested language, Latin included: no phrase is built here.
+                if (
+                    $event->grade < LitGrade::FEAST->value
+                    && !in_array(LitCommon::PROPRIO->value, $event->common, true)
+                    && $event->commonLcl !== ''
+                ) {
+                    $mainText = $mainText . ' ' . $event->commonLcl;
                 }
             } else {
                 $mainText = sprintf(

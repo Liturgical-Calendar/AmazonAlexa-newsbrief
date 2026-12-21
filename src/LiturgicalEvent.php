@@ -31,6 +31,8 @@ class LiturgicalEvent
 
     /** @var array<string> */
     public array $common;
+    /** The Common (or Mass for various needs) as the API words it, in the requested language; '' when none. */
+    public string $commonLcl;
     public string $liturgicalYear;
     public bool $isVigilMass;
 
@@ -48,6 +50,7 @@ class LiturgicalEvent
      *      - grade_display {?string}: the localized version of the grade for display on frontend applications
      *        (e.g. "Feast of the Lord", "Memorial", etc.)
      *      - common {array}: an array of strings representing the common(s)
+     *      - common_lcl {string}: the common(s) as a translated phrase, e.g. "From the Common of Pastors: For a Bishop"
      *      - liturgical_year {string}: the liturgical year (e.g. "A", "B", etc.)
      *      - is_vigil_mass {bool}: boolean indicating if the event is a vigil Mass
      */
@@ -63,6 +66,7 @@ class LiturgicalEvent
             ? $event['grade_display']
             : null;
         $common       = is_array($event['common']) ? $event['common'] : [];
+        $commonLcl    = isset($event['common_lcl']) && is_string($event['common_lcl']) ? $event['common_lcl'] : '';
         $liturgYear   = isset($event['liturgical_year']) && is_string($event['liturgical_year'])
             ? $event['liturgical_year']
             : '';
@@ -83,6 +87,7 @@ class LiturgicalEvent
         $this->grade          = LitGrade::isValid($grade) ? $grade : -1;
         $this->displayGrade   = $displayGrade;
         $this->common         = LitCommon::areValidCommons($commonStrings) ? $commonStrings : [];
+        $this->commonLcl      = $commonLcl;
         $this->liturgicalYear = $liturgYear;
         $this->isVigilMass    = $isVigilMass;
     }
