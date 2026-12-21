@@ -690,6 +690,7 @@ class LiturgyOfTheDay
         }
 
         if ($event->grade === LitGrade::WEEKDAY->value) {
+            /**translators: CTXT: weekdays, followed by the name of the day exactly as the API gives it, in the nominative, then a full stop. */
             return ['mainText' => _('Today is') . ' ' . $event->name . '.', 'ssml' => null];
         }
 
@@ -735,7 +736,7 @@ class LiturgyOfTheDay
             return trim($this->daySentence($event, $idx, $isSunday) . ' ' . $this->commonPhrase($event));
         }
         return sprintf(
-            /**translators: CTXT: higher grade solemnity with precedence over other solemnities. 1. (also|''), 2. name of the festivity  */
+            /**translators: CTXT: higher grade solemnity with precedence over other solemnities. 1. (also|''), 2. name of the festivity. %2$s is the name exactly as the API gives it, in the nominative: it cannot be declined, so word the sentence around it (a colon may help). */
             _('Today is %1$s the day of %2$s.'),
             $this->also($idx),
             $event->name
@@ -747,13 +748,13 @@ class LiturgyOfTheDay
         $name = trim(str_replace(_('Vigil Mass'), '', $event->name));
         if ($isSunday) {
             return sprintf(
-                /**translators: 1. name of the festivity */
+                /**translators: 1. name of the festivity. %1$s is the name exactly as the API gives it, in the nominative: it cannot be declined, so word the sentence around it (a colon may help). */
                 _('This evening there will be a Vigil Mass for the %1$s.'),
                 $name
             );
         }
         return sprintf(
-            /**translators: 1. grade of the festivity, 2. name of the festivity */
+            /**translators: 1. grade of the festivity, 2. name of the festivity. %2$s is the name exactly as the API gives it, in the nominative: it cannot be declined, so word the sentence around it (a colon may help). */
             _('This evening there will be a Vigil Mass for the %1$s %2$s.'),
             $this->gradeLabel($event->grade),
             $name
@@ -771,13 +772,13 @@ class LiturgyOfTheDay
         if ($event->grade === LitGrade::FEAST_LORD->value) {
             return $isSunday
                 ? sprintf(
-                    /**translators: CTXT: Sundays. 1. (also|''), 2. name of the festivity */
+                    /**translators: CTXT: Sundays. 1. (also|''), 2. name of the festivity. %2$s is the name exactly as the API gives it, in the nominative: it cannot be declined, so word the sentence around it (a colon may help). */
                     _('Today is %1$s the %2$s.'),
                     $this->also($idx),
                     $event->name
                 )
                 : sprintf(
-                    /**translators: CTXT: Feast of the Lord. 1. (also|''), 2. grade of the festivity, 3. name of the festivity */
+                    /**translators: CTXT: Feast of the Lord. 1. (also|''), 2. grade of the festivity, 3. name of the festivity. %3$s is the name exactly as the API gives it, in the nominative: it cannot be declined, so word the sentence around it (a colon may help). */
                     _('Today is %1$s the %2$s, %3$s.'),
                     $this->also($idx),
                     LitGrade::FEAST_LORD->i18n($this->Locale, false),
@@ -793,7 +794,7 @@ class LiturgyOfTheDay
             );
         }
         return sprintf(
-            /**translators: CTXT: (optional) memorial or feast. 1. (also|''), 2. grade of the festivity, 3. name of the festivity */
+            /**translators: CTXT: (optional) memorial or feast. 1. (also|''), 2. grade of the festivity, 3. name of the festivity. %3$s is the name exactly as the API gives it, in the nominative: it cannot be declined, so word the sentence around it (a colon may help). */
             _('Today is %1$s the %2$s of %3$s.'),
             $this->also($idx),
             $this->gradeLabel($event->grade),
