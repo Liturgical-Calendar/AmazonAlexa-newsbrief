@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 02:25+0000\n"
+"POT-Creation-Date: 2026-12-21 03:46+0000\n"
 "PO-Revision-Date: 2026-08-29 00:54+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Portuguese <https://translate.johnromanodorazio.com/projects/"
@@ -27,55 +27,56 @@ msgstr ""
 msgid "Liturgy of the Day"
 msgstr "Liturgia do Dia"
 
-#: src/LiturgyOfTheDay.php:693
+#. translators: CTXT: weekdays, followed by the name of the day exactly as the API gives it, in the nominative, then a full stop.
+#: src/LiturgyOfTheDay.php:694
 msgid "Today is"
 msgstr "Hoje é"
 
-#. translators: CTXT: higher grade solemnity with precedence over other solemnities. 1. (also|''), 2. name of the festivity
-#: src/LiturgyOfTheDay.php:739
+#. translators: CTXT: higher grade solemnity with precedence over other solemnities. 1. (also|''), 2. name of the festivity. %2$s is the name exactly as the API gives it, in the nominative: it cannot be declined, so word the sentence around it (a colon may help).
+#: src/LiturgyOfTheDay.php:740
 #, php-format
 msgid "Today is %1$s the day of %2$s."
 msgstr "Hoje é %1$s dia de %2$s."
 
-#: src/LiturgyOfTheDay.php:747
+#: src/LiturgyOfTheDay.php:748
 msgid "Vigil Mass"
 msgstr "Missa da Vigília"
 
-#. translators: 1. name of the festivity
-#: src/LiturgyOfTheDay.php:751
+#. translators: 1. name of the festivity. %1$s is the name exactly as the API gives it, in the nominative: it cannot be declined, so word the sentence around it (a colon may help).
+#: src/LiturgyOfTheDay.php:752
 #, php-format
 msgid "This evening there will be a Vigil Mass for the %1$s."
 msgstr "Esta noite haverá uma Missa de Vigília para o %1$s."
 
-#. translators: 1. grade of the festivity, 2. name of the festivity
-#: src/LiturgyOfTheDay.php:757
+#. translators: 1. grade of the festivity, 2. name of the festivity. %2$s is the name exactly as the API gives it, in the nominative: it cannot be declined, so word the sentence around it (a colon may help).
+#: src/LiturgyOfTheDay.php:758
 #, php-format
 msgid "This evening there will be a Vigil Mass for the %1$s %2$s."
 msgstr "Esta noite haverá uma Missa de Vigília para o %1$s %2$s."
 
-#. translators: CTXT: Sundays. 1. (also|''), 2. name of the festivity
+#. translators: CTXT: Sundays. 1. (also|''), 2. name of the festivity. %2$s is the name exactly as the API gives it, in the nominative: it cannot be declined, so word the sentence around it (a colon may help).
 #. translators: CTXT: Saturday memorial BVM. 1. (also|''), 2. name of the festivity
 #. translators: 1. (also|''), 2. name of the festivity
-#: src/LiturgyOfTheDay.php:775 src/LiturgyOfTheDay.php:790
-#: src/LiturgyOfTheDay.php:812
+#: src/LiturgyOfTheDay.php:776 src/LiturgyOfTheDay.php:791
+#: src/LiturgyOfTheDay.php:813
 #, php-format
 msgid "Today is %1$s the %2$s."
 msgstr "Hoje é %1$s dia %2$s."
 
-#. translators: CTXT: Feast of the Lord. 1. (also|''), 2. grade of the festivity, 3. name of the festivity
-#: src/LiturgyOfTheDay.php:781
+#. translators: CTXT: Feast of the Lord. 1. (also|''), 2. grade of the festivity, 3. name of the festivity. %3$s is the name exactly as the API gives it, in the nominative: it cannot be declined, so word the sentence around it (a colon may help).
+#: src/LiturgyOfTheDay.php:782
 #, php-format
 msgid "Today is %1$s the %2$s, %3$s."
 msgstr "Hoje é %1$s dia %2$s, %3$s."
 
-#. translators: CTXT: (optional) memorial or feast. 1. (also|''), 2. grade of the festivity, 3. name of the festivity
+#. translators: CTXT: (optional) memorial or feast. 1. (also|''), 2. grade of the festivity, 3. name of the festivity. %3$s is the name exactly as the API gives it, in the nominative: it cannot be declined, so word the sentence around it (a colon may help).
 #. translators: 1. (also|''), 2. grade of the festivity, 3. name of the festivity
-#: src/LiturgyOfTheDay.php:797 src/LiturgyOfTheDay.php:819
+#: src/LiturgyOfTheDay.php:798 src/LiturgyOfTheDay.php:820
 #, php-format
 msgid "Today is %1$s the %2$s of %3$s."
 msgstr "Hoje é %1$s dia %2$s de %3$s."
 
-#: src/LiturgyOfTheDay.php:831
+#: src/LiturgyOfTheDay.php:832
 msgid "also"
 msgstr "também"
 
