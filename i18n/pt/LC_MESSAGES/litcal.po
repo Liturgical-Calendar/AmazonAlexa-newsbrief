@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 03:46+0000\n"
-"PO-Revision-Date: 2026-08-29 00:54+0000\n"
+"PO-Revision-Date: 2026-12-23 00:49+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Portuguese <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/alexa-newsbrief/pt/>\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #: src/LiturgyOfTheDay.php:609
 msgid "Liturgy of the Day"
@@ -107,7 +107,7 @@ msgstr "rosa"
 
 #: src/Enum/LitGrade.php:97
 msgid "weekday"
-msgstr "dia da semana"
+msgstr "féria"
 
 #: src/Enum/LitGrade.php:102
 msgid "Commemoration"
