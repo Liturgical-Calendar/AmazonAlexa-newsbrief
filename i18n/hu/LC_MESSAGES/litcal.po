@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 03:46+0000\n"
-"PO-Revision-Date: 2026-12-22 23:27+0000\n"
+"PO-Revision-Date: 2026-12-23 00:49+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Hungarian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/alexa-newsbrief/hu/>\n"
@@ -132,7 +132,7 @@ msgstr "FŐÜNNEP"
 
 #: src/Enum/LitGrade.php:132
 msgid "celebration with precedence over solemnities"
-msgstr "A főünnepeknél elsőbbséget élvező ünneplés"
+msgstr "a főünnepek előtt elsőbbséget élvező ünneplés"
 
 #~ msgid "Proper"
 #~ msgstr "Proprium"

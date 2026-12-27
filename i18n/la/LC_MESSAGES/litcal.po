@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 03:46+0000\n"
-"PO-Revision-Date: 2026-12-21 02:33+0000\n"
+"PO-Revision-Date: 2026-12-26 02:58+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Latin <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/alexa-newsbrief/la/>\n"
@@ -86,7 +86,7 @@ msgstr "viridis"
 #. translators: context = liturgical color
 #: src/Enum/LitColor.php:42
 msgid "purple"
-msgstr "purpura"
+msgstr "violaceus"
 
 #. translators: context = liturgical color
 #: src/Enum/LitColor.php:44
@@ -101,7 +101,7 @@ msgstr "ruber"
 #. translators: context = liturgical color
 #: src/Enum/LitColor.php:48
 msgid "rose"
-msgstr "rosea"
+msgstr "rosaceus"
 
 #: src/Enum/LitGrade.php:97
 msgid "weekday"

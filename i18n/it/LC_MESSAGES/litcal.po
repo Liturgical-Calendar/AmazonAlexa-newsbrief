@@ -4,13 +4,13 @@
 # root <priest@johnromanodorazio.com>, 2021.
 # John R. D'Orazio <priest@johnromanodorazio.com>, 2021, 2022.
 # Weblate Admin <admin@example.com>, 2024.
-# "John R. D'Orazio" <priest@johnromanodorazio.com>, 2025.
+# "John R. D'Orazio" <priest@johnromanodorazio.com>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 03:46+0000\n"
-"PO-Revision-Date: 2025-12-03 22:12+0000\n"
+"PO-Revision-Date: 2026-12-27 01:36+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Italian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/alexa-newsbrief/it/>\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.13.3\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #: src/LiturgyOfTheDay.php:609
 msgid "Liturgy of the Day"
-msgstr "Liturgia del Giorno"
+msgstr "Liturgia del giorno"
 
 #. translators: CTXT: weekdays, followed by the name of the day exactly as the API gives it, in the nominative, then a full stop.
 #: src/LiturgyOfTheDay.php:694
@@ -38,19 +38,19 @@ msgstr "Oggi è %1$s il giorno di %2$s."
 
 #: src/LiturgyOfTheDay.php:748
 msgid "Vigil Mass"
-msgstr "Messa della vigilia"
+msgstr "Messa vespertina nella vigilia"
 
 #. translators: 1. name of the festivity. %1$s is the name exactly as the API gives it, in the nominative: it cannot be declined, so word the sentence around it (a colon may help).
 #: src/LiturgyOfTheDay.php:752
 #, php-format
 msgid "This evening there will be a Vigil Mass for the %1$s."
-msgstr "Questa sera ci sarà una Messa di Vigilia per la %1$s."
+msgstr "Questa sera ci sarà la Messa vespertina nella vigilia della %1$s."
 
 #. translators: 1. grade of the festivity, 2. name of the festivity. %2$s is the name exactly as the API gives it, in the nominative: it cannot be declined, so word the sentence around it (a colon may help).
 #: src/LiturgyOfTheDay.php:758
 #, php-format
 msgid "This evening there will be a Vigil Mass for the %1$s %2$s."
-msgstr "Questa sera ci sarà una Messa di Vigilia per la %1$s %2$s."
+msgstr "Questa sera ci sarà la Messa vespertina nella vigilia della %1$s: %2$s."
 
 #. translators: CTXT: Sundays. 1. (also|''), 2. name of the festivity. %2$s is the name exactly as the API gives it, in the nominative: it cannot be declined, so word the sentence around it (a colon may help).
 #. translators: CTXT: Saturday memorial BVM. 1. (also|''), 2. name of the festivity
@@ -65,7 +65,7 @@ msgstr "Oggi è %1$s la %2$s."
 #: src/LiturgyOfTheDay.php:782
 #, php-format
 msgid "Today is %1$s the %2$s, %3$s."
-msgstr "Oggi è %1$s la %2$s, %3$s."
+msgstr "Oggi è %1$s la %2$s: %3$s."
 
 #. translators: CTXT: (optional) memorial or feast. 1. (also|''), 2. grade of the festivity, 3. name of the festivity. %3$s is the name exactly as the API gives it, in the nominative: it cannot be declined, so word the sentence around it (a colon may help).
 #. translators: 1. (also|''), 2. grade of the festivity, 3. name of the festivity
@@ -113,7 +113,7 @@ msgstr "Commemorazione"
 
 #: src/Enum/LitGrade.php:107
 msgid "Optional memorial"
-msgstr "memoria facoltativa"
+msgstr "Memoria facoltativa"
 
 #: src/Enum/LitGrade.php:112
 msgid "Memorial"
